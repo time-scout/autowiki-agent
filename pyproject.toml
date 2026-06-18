@@ -1,0 +1,26 @@
+[project]
+name = "autowiki-agent"
+version = "2.0.0"
+description = "Autonomous knowledge base compiler via MCP Sampling. 6 epistemology primitives, deterministic chunking, gatekeeper filter."
+requires-python = ">=3.10"
+dependencies = [
+    "typer>=0.9.0",
+    "pydantic>=2.0.0",
+    "gitpython>=3.1.40",
+    "rank_bm25>=0.2.2",
+    "mcp>=0.1.0",
+    "rich>=13.0.0",
+    "tiktoken>=0.7.0",
+    "httpx>=0.27.0",
+    "python-dotenv>=1.0.0"
+]
+
+[project.scripts]
+autowiki = "autowiki.cli:app"
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["autowiki*"]
